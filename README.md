@@ -548,4 +548,3 @@ By reducing dependence on manual timing and monitoring, the system provides a re
 
 ---
 
-**If you find this project useful, consider giving the repository a ⭐ star!**
