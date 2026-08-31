@@ -517,31 +517,31 @@ The following images show the **actual implemented hardware and system outputs**
 
 The block diagram shows the LPC2148 ARM7 microcontroller as the central controller and its interaction with the RTC, 4×4 keypad, LM35 temperature sensor, ADC, external interrupt, LCD, multiplexed 7-segment display, LED warning system, and buzzer.
 
-![System Block Diagram](images/system_architecture.png)
+![System Block Diagram](system_architecture.png)
 
 ## 🔐 Password-Protected Configuration
 
 The LCD displays the secure configuration menu, providing options to edit the RTC time, examination time, password, and exit the configuration mode.
 
-![Password Protected Configuration](images/configuration_menu.jpg)
+![Password Protected Configuration](configuration_menu.jpg)
 
 ## 🔑 Password Entry
 
 The 4×4 matrix keypad is used to enter the administrator password before accessing protected configuration settings.
 
-![Password Entry](images/password_entry.jpg)
+![Password Entry](password_entry.jpg)
 
 ## 🖥️ Live Monitoring and Remaining Time
 
 During normal operation, the LCD displays the current RTC time, date, room temperature, and pause information. The multiplexed 7-segment display shows the remaining examination time.
 
-![Live Monitoring](images/live_monitoring.jpg)
+![Live Monitoring](live_monitoring.jpg)
 
 ## 🧰 Project Hardware Setup
 
 The hardware implementation includes the LPC2148 development board, LCD, keypad, 7-segment display, LEDs, switches, and supporting connections.
 
-![Project Hardware Setup](images/live_monitoring.jpg)
+![Project Hardware Setup](live_monitoring.jpg)
 
 ---
 
