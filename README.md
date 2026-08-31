@@ -1,7 +1,41 @@
-# Smart Exam Hall Monitoring and Management System
+# 🚀 Smart Exam Hall Monitoring and Management System
 
-An intelligent **Embedded C-based examination hall management system** developed using the **LPC2148 ARM7 microcontroller**. The system automates examination timing, provides real-time environmental monitoring, displays the remaining examination time, and gives visual and audible alerts to improve examination hall management and reduce manual timing errors.
+### An ARM7-Based Embedded C Project for Automated Examination Hall Management
 
+<p align="center">
+
+**LPC2148 ARM7** • **Embedded C** • **RTC** • **ADC** • **External Interrupts**
+
+</p>
+
+---
+
+## 📌 Project at a Glance
+
+The **Smart Exam Hall Monitoring and Management System** is an embedded system developed using the **LPC2148 ARM7 microcontroller** to automate examination timing, monitoring, and alert management.
+
+The system integrates **RTC, 16×2 LCD, 4×4 Matrix Keypad, LM35 temperature sensor, ADC, multiplexed 7-segment display, LEDs, buzzer, and external interrupts** to provide accurate examination timing, temperature monitoring, secure configuration, pause/resume functionality, and automatic examination completion alerts.
+
+<p align="center">
+
+<img src="live_monitoring.jpg" alt="Smart Exam Hall Monitoring System" width="700">
+
+</p>
+
+---
+
+## ✨ Key Features
+
+- ⏰ RTC-based examination timing
+- 🔐 Password-protected configuration
+- 🔢 Configurable examination duration
+- ⏱️ Real-time countdown using 7-segment display
+- 🌡️ LM35-based temperature monitoring
+- ⏸️ Pause / Resume using external interrupt
+- 🚦 Time-based LED warning system
+- 🔔 Buzzer alert when examination ends
+- 📅 Automatic examination start and end time recording
+- 🖥️ Real-time information displayed on LCD
 ---
 
 ## 📌 Project Overview
@@ -57,64 +91,67 @@ The LPC2148 ARM7 microcontroller acts as the central controller of the system.
 
 ---
 
-## 📊 Block Diagram
+## 📊 System Block Diagram
 
-The overall system consists of the following major modules:
+The following block diagram illustrates the complete architecture of the **Smart Exam Hall Monitoring and Management System**. The **LPC2148 ARM7 microcontroller** acts as the central controller and interfaces with the RTC, 4×4 matrix keypad, LM35 temperature sensor, ADC, external interrupts, LCD, multiplexed 7-segment display, LEDs, and buzzer.
 
-```text
-                         ┌───────────────────────┐
-                         │      LPC2148          │
-                         │     ARM7 MCU          │
-                         └───────────┬───────────┘
-                                     │
-        ┌────────────────────────────┼────────────────────────────┐
-        │                            │                            │
-        ▼                            ▼                            ▼
-     INPUTS                     PROCESSING                    OUTPUTS
-        │                            │                            │
- ┌─────────────┐              ┌─────────────┐              ┌─────────────┐
- │     RTC     │─────────────►│             │─────────────►│    LCD      │
- └─────────────┘              │             │              └─────────────┘
-                              │             │
- ┌─────────────┐              │  LPC2148    │─────────────► 7-Segment
- │   Keypad    │─────────────►│   ARM7      │
- └─────────────┘              │             │─────────────► LEDs
-                              │             │
- ┌─────────────┐              │             │─────────────► Buzzer
- │  Switches   │─────────────►│             │
- └─────────────┘              │             │
-                              │             │
- ┌─────────────┐              │             │
- │    LM35     │─────────────►│             │
- └─────────────┘              └─────────────┘
-```
+<p align="center">
+  <img src="system_architecture.png" alt="Smart Exam Hall Monitoring and Management System Block Diagram" width="900">
+</p>
+
+### 🔌 System Components
+
+| Module | Function |
+|---|---|
+| **LPC2148 ARM7** | Central controller and exam management |
+| **RTC** | Real-time date and time |
+| **4×4 Matrix Keypad** | Password entry and configuration |
+| **LM35 + ADC** | Temperature measurement |
+| **16×2 LCD** | System information and status display |
+| **2-Digit Multiplexed 7-Segment Display** | Remaining examination time |
+| **External Interrupts** | Configuration and Pause/Resume control |
+| **LED Warning System** | Examination time warnings |
+| **Buzzer** | Examination completion alert |
 
 ---
 
 ## ⚙️ Hardware Requirements
 
-| Component                           | Purpose                                            |
-| ----------------------------------- | -------------------------------------------------- |
-| **LPC2148**                         | Main ARM7 microcontroller                          |
-| **16×2 LCD**                        | Displays time, temperature, and examination status |
-| **4×4 Matrix Keypad**               | Password entry and configuration                   |
-| **Switches**                        | External interrupt inputs                          |
-| **7-Segment Displays**              | Displays remaining examination time                |
-| **LM35**                            | Measures room temperature                          |
-| **LEDs**                            | Provides examination status indication             |
-| **Buzzer**                          | Provides examination completion alert              |
-| **USB-UART Converter / DB-9 Cable** | Communication/programming interface                |
-
-These are the hardware components specified for the project.
+| Component | Purpose |
+|---|---|
+| **LPC2148 ARM7 Microcontroller** | Main controller for the complete system |
+| **16×2 LCD** | Displays RTC time, temperature, exam status, and remaining time |
+| **4×4 Matrix Keypad** | Password entry and examination configuration |
+| **RTC** | Provides real-time date and time |
+| **LM35 Temperature Sensor** | Measures examination hall temperature |
+| **ADC** | Converts the LM35 analog output into a digital value |
+| **2-Digit Multiplexed 7-Segment Display** | Displays remaining examination time |
+| **LEDs** | Provides time-based examination warnings |
+| **Buzzer** | Provides an audible alert when the examination ends |
+| **External Interrupt Switches** | Configuration and Pause/Resume control |
+| **USB-UART Converter / DB-9 Cable** | Programming/communication interface |
+| **Power Supply** | Provides required power to the system |
 
 ---
 
-## 💻 Software Requirements
+## 💻 Software & Development Tools
 
-* **Embedded C Programming**
-* **Flash Magic**
-
-The application is intended to follow structured, modular, industry-standard embedded programming practices with proper naming conventions and test-case validation.
+| Tool / Technology | Purpose |
+|---|---|
+| **Embedded C** | Application development |
+| **LPC2148 ARM7** | Target microcontroller |
+| **Keil µVision** | Embedded C development and compilation |
+| **ARM7 Compiler / Toolchain** | Build and generate the microcontroller program |
+| **Flash Magic** | Programming/flashing the LPC2148 |
+| **GPIO Programming** | Digital input/output control |
+| **ADC Programming** | LM35 temperature measurement |
+| **RTC Programming** | Real-time clock management |
+| **External Interrupts** | Configuration and Pause/Resume operations |
+| **LCD Interfacing** | Display management |
+| **Keypad Interfacing** | User input and configuration |
+| **7-Segment Interfacing** | Remaining-time display |
+| **VIC Interrupt Controller** | Interrupt management |
+| **Register-Level Programming** | Direct microcontroller peripheral control |
 
 ---
 
@@ -155,189 +192,145 @@ Access to the configuration mode is denied, and the system returns to normal mon
 
 ---
 
-# ⏱️ Examination Countdown
+# ⏱️ Examination Time Management
 
-Once the examination starts, the system records the exact examination start time using the RTC.
+The examination timing is managed using the **RTC and an automatic countdown mechanism**.
 
-The countdown timer is then initiated automatically.
+Once the configured examination start time is reached, the system records the start time and begins the countdown automatically.
 
-During the examination:
+### Examination Timing Flow
 
-**LCD displays:**
-
-* Current RTC time
-* Room temperature
-* Remaining examination time
-
-**7-Segment displays:**
-
-* Remaining examination time in minutes
-* Range: **00–99 minutes**
-
-This allows both students and invigilators to easily monitor the progress of the examination.
-
----
-
-# 🚦 Examination Status Indicators
-
-The project uses a three-level LED warning system.
-
-| Remaining Time           | LED Status | Meaning                               |
-| ------------------------ | ---------- | ------------------------------------- |
-| **More than 10 minutes** | 🟢 Green   | Sufficient examination time remaining |
-| **Final 10 minutes**     | 🟡 Yellow  | Examination is approaching completion |
-| **Final 1 minute**       | 🔴 Red     | Examination is about to end           |
-| **00 minutes**           | 🔔 Buzzer  | Examination completed                 |
-
-When the countdown reaches zero, the buzzer is activated to indicate the end of the examination.
+```text
+Configured Start Time
+        │
+        ▼
+   RTC Time Match
+        │
+        ▼
+ Examination Starts
+        │
+        ▼
+ Record Start Time
+        │
+        ▼
+ Start Countdown
+        │
+        ▼
+ Display Remaining Time
+        │
+        ▼
+ Time-Based LED Warning
+        │
+        ▼
+ Remaining Time = 00
+        │
+        ▼
+ Record End Time
+        │
+        ▼
+    Buzzer Alert
 
 ---
 
 # 🌡️ Temperature Monitoring
 
-An **LM35 temperature sensor** is used to continuously monitor the examination hall temperature.
+The system continuously monitors the examination hall temperature using an **LM35 temperature sensor**.
 
-The measured temperature is displayed on the LCD along with the examination information.
+The LM35 produces an analog voltage corresponding to the measured temperature. The LPC2148 ADC converts this analog signal into a digital value, which is processed and displayed on the **16×2 LCD**.
 
-This allows the invigilator to identify unfavourable environmental conditions that could affect the examination environment.
-
----
-
-# ⏸️ Pause / Resume Functionality
-
-**Switch-2** is connected to **External Interrupt 1** and provides Pause/Resume functionality.
-
-### Press Switch-2 once
-
-The examination countdown is paused.
-
-### Press Switch-2 again
-
-The countdown resumes from exactly where it was stopped.
-
-This feature can be useful during:
-
-* Unexpected disturbances
-* Technical problems
-* Official announcements
-* Other situations requiring temporary suspension of the examination timer
-
-The pause/resume mechanism helps maintain accurate and fair examination timing.
-
----
-
-# 📝 Automatic Examination Logging
-
-The RTC is also used to automatically record:
-
-* Examination start time
-* Examination end time
-
-These records can be displayed on the LCD and can be used for administrative verification and documentation.
-
----
-
-# 🔁 Complete System Workflow
+## 🔄 Temperature Measurement Flow
 
 ```text
-                 POWER ON
-                    │
-                    ▼
-          Initialize LPC2148
-                    │
-                    ▼
-        Read RTC + LM35 Sensor
-                    │
-                    ▼
-       Display Time & Temperature
-                    │
-                    ▼
-       ┌────────────────────────┐
-       │ Switch-1 Pressed?      │
-       └───────────┬────────────┘
-                   │
-             Yes   │
-                   ▼
-          Password Authentication
-                   │
-          ┌────────┴────────┐
-          │                 │
-       Correct           Incorrect
-          │                 │
-          ▼                 ▼
-   Configuration       Return to
-       Mode            Monitoring
-          │
-          ▼
-   Set RTC / Start Time /
-   Examination Duration
-          │
-          ▼
-    Examination Starts
-          │
-          ▼
-   Record Start Time
-          │
-          ▼
-    Start Countdown
-          │
-          ▼
- Display Time + Temperature
- + Remaining Time
-          │
-          ▼
-   Update 7-Segment
-       Display
-          │
-          ▼
-   Check Remaining Time
-          │
-    ┌─────┼───────────┐
-    ▼     ▼           ▼
-  >10min  ≤10min    ≤1min
-    │     │           │
-  Green  Yellow      Red
-    │     │           │
-    └─────┼───────────┘
-          │
-          ▼
-    Countdown = 0?
-          │
-         Yes
-          ▼
-   Record End Time
-          │
-          ▼
-       Buzzer ON
-          │
-          ▼
-    Examination End
+       LM35 Sensor
+            │
+            ▼
+     Analog Voltage
+            │
+            ▼
+       LPC2148 ADC
+            │
+            ▼
+      ADC Conversion
+            │
+            ▼
+ Temperature Calculation
+            │
+            ▼
+        LCD Display
 ```
+
+### 🌡️ Monitoring Benefits
+
+- Continuous examination hall temperature monitoring
+- Real-time temperature display on LCD
+- ADC-based analog sensor interfacing
+- Practical sensor-to-microcontroller interfacing
 
 ---
 
-# 🔌 Interrupt Handling
+# ⏸️ Pause / Resume & Interrupt Handling
 
-The project uses external interrupts to handle important user interactions without continuously polling the switches.
+The system uses **external interrupts** to handle important examination control operations without continuously polling the switches.
 
-### External Interrupt 0
+## 🔌 External Interrupt 0 — Configuration
 
-Used for:
+**Switch-1** is connected to **External Interrupt 0 (EINT0)**.
 
-* Entering configuration mode
-* Password authentication
-* RTC configuration
-* Examination start-time configuration
-* Examination duration configuration
+When the invigilator presses Switch-1, the system enters the secure configuration mode.
 
-### External Interrupt 1
+```text
+Switch-1 Pressed
+       │
+       ▼
+   EINT0 Triggered
+       │
+       ▼
+Password Authentication
+       │
+   ┌───┴────┐
+   │        │
+Correct   Incorrect
+   │        │
+   ▼        ▼
+Configuration   Return to
+    Mode       Normal Mode
+   │
+   ▼
+Configure RTC / Start Time /
+Examination Duration
+```
 
-Used for:
+After successful authentication, the invigilator can configure:
 
-* Pausing the examination timer
-* Resuming the examination timer
+- RTC date
+- RTC time
+- Examination start time
+- Examination duration
 
-This interrupt-driven approach allows the system to respond to important events efficiently.
+## ⏸️ External Interrupt 1 — Pause / Resume
+
+**Switch-2** is connected to **External Interrupt 1 (EINT1)**.
+
+When Switch-2 is pressed during an examination, the countdown is paused. Pressing it again resumes the countdown from the point at which it was stopped.
+
+```text
+Switch-2 Pressed
+       ↓
+EINT1 Triggered
+       ↓
+Pause Countdown
+       ↓
+Press Again
+       ↓
+Resume Countdown
+```
+
+This functionality helps maintain accurate examination timing during unexpected interruptions or official announcements.
+
+| Interrupt | Switch | Function |
+|---|---|---|
+| **EINT0** | Switch-1 | Secure configuration |
+| **EINT1** | Switch-2 | Pause / Resume |
 
 ---
 
@@ -377,44 +370,39 @@ This interrupt-driven approach allows the system to respond to important events 
 
 ---
 
-# 📁 Project Modules
+# 📁 Project Structure
 
-The application can be organized into modular drivers such as:
+The repository contains the embedded application source files, header files, system architecture diagram, and project demonstration images.
 
 ```text
-Smart-Exam-Hall-Monitoring-System/
+Smart-Exam-Hall-Monitoring-and-Management-System/
 │
 ├── README.md
-│
-├── src/
-│   ├── main.c
-│   ├── lcd.c
-│   ├── lcd.h
-│   ├── keypad.c
-│   ├── keypad.h
-│   ├── rtc.c
-│   ├── rtc.h
-│   ├── adc.c
-│   ├── adc.h
-│   ├── timer.c
-│   ├── timer.h
-│   ├── interrupt.c
-│   ├── interrupt.h
-│   ├── seven_segment.c
-│   └── seven_segment.h
-│
-├── inc/
-│   └── header files
-│
-├── docs/
-│   ├── block_diagram.png
-│   └── project_documentation.pdf
-│
-└── tests/
-    └── test_cases.md
+├── project.c
+├── project.h
+├── declaration.h
+├── declaration_project.h
+├── defination_project.c
+├── Macros.h
+├── system_architecture.png
+├── configuration_menu.jpg
+├── password_entry.jpg
+└── live_monitoring.jpg
 ```
 
-> **Note:** The above folder structure is a recommended GitHub organization. The project document specifies the required functionality and components but does not specify a particular source-code folder structure.
+### File Overview
+
+| File | Purpose |
+|---|---|
+| `project.c` | Main peripheral and application implementation |
+| `project.h` | Project-related declarations |
+| `declaration.h` | Peripheral/function declarations |
+| `declaration_project.h` | Project and examination-management declarations |
+| `defination_project.c` | Project/examination-management definitions |
+| `Macros.h` | Macros and microcontroller-related definitions |
+| `system_architecture.png` | System block diagram |
+| `*.jpg` | Project demonstration and output photographs |
+| `README.md` | Project documentation |
 
 ---
 
@@ -511,38 +499,49 @@ Possible future enhancements could include:
 
 # 📷 Project Demonstration
 
-The following images show the **actual implemented hardware and system outputs** of the Smart Exam Hall Monitoring and Management System.
+The following photographs show the implemented hardware and different operating modes of the **Smart Exam Hall Monitoring and Management System**.
 
-## 🧩 System Block Diagram
+## 🧩 Configuration & System Architecture
 
-The block diagram shows the LPC2148 ARM7 microcontroller as the central controller and its interaction with the RTC, 4×4 keypad, LM35 temperature sensor, ADC, external interrupt, LCD, multiplexed 7-segment display, LED warning system, and buzzer.
+The system architecture is shown above in the **System Block Diagram** section. The photographs below demonstrate the implemented configuration and monitoring interfaces.
 
-![System Block Diagram](system_architecture.png)
+## 🔐 Configuration & Password Authentication
 
-## 🔐 Password-Protected Configuration
+<p align="center">
+  <img src="configuration_menu.jpg" alt="Configuration Menu" width="450">
+  &nbsp;&nbsp;&nbsp;
+  <img src="password_entry.jpg" alt="Password Entry" width="450">
+</p>
 
-The LCD displays the secure configuration menu, providing options to edit the RTC time, examination time, password, and exit the configuration mode.
+The system provides a **password-protected configuration mode**. The administrator can securely access examination settings through the 4×4 matrix keypad.
 
-![Password Protected Configuration](configuration_menu.jpg)
+Configuration includes:
 
-## 🔑 Password Entry
+- RTC date and time
+- Examination start time
+- Examination duration
+- Password-protected access
 
-The 4×4 matrix keypad is used to enter the administrator password before accessing protected configuration settings.
+---
 
-![Password Entry](password_entry.jpg)
+## ⏱️ Live Examination Monitoring
 
-## 🖥️ Live Monitoring and Remaining Time
+<p align="center">
+  <img src="live_monitoring.jpg" alt="Live Examination Monitoring" width="700">
+</p>
 
-During normal operation, the LCD displays the current RTC time, date, room temperature, and pause information. The multiplexed 7-segment display shows the remaining examination time.
+During the examination, the system provides real-time monitoring through the LCD and 7-segment display, including:
 
-![Live Monitoring](live_monitoring.jpg)
+- Current RTC time
+- Room temperature
+- Remaining examination time
+- Examination status
 
-## 🧰 Project Hardware Setup
+---
 
-The hardware implementation includes the LPC2148 development board, LCD, keypad, 7-segment display, LEDs, switches, and supporting connections.
+## 🧰 Hardware Implementation
 
-![Project Hardware Setup](live_monitoring.jpg)
-
+The hardware implementation integrates the **LPC2148 ARM7 controller, LCD, keypad, RTC, LM35 temperature sensor, 7-segment display, LEDs, switches, and buzzer** into a single examination monitoring system.
 ---
 
 # 📚 Project Documentation
@@ -553,11 +552,10 @@ The project documentation contains the complete aim, objectives, hardware/softwa
 
 ## 👨‍💻 Author
 
-**Sukumar Yarramsetti**
+### Sukumar Yarramsetti
 
-B.Tech – Electronics and Communication Engineering
-
-Embedded Systems
+**B.Tech – Electronics and Communication Engineering**  
+**Embedded Systems**
 
 ---
 
